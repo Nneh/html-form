@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>BabyChirp | Secure Checkout</title>
+
+    <link rel="stylesheet" href="css/checkoutform.css" />
+  </head>
+
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="logo">BabyChirp</div>
+        <ul class="navlinks">
+          <li>
+            <a href="#">Home</a>
+          </li>
+
+          <li>
+            <a href="#">Shop</a>
+          </li>
+
+          <li>
+            <a href="#">Categories</a>
+          </li>
+
+          <li>
+            <a href="#">Contact</a>
+          </li>
+        </ul>
+        <div class="navicons">
+          <span>🔍</span>
+
+          <span>❤</span>
+
+          <span>🛒</span>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section class="checkoutcontainer">
+        <div class="checkoutform">
+          <form id="checkoutForm">
+            <h1>Secure Checkout</h1>
+            <p>
+              Complete your purchase securely.<br />
+              🛍️ New customers can create an account, while returning customers
+              can log in using their registered email and password.
+            </p>
+
+            <section class="card">
+              <h2>Customer Information</h2>
+
+              <!-- fullname and email -->
+              <div class="formrow">
+                <div class="inputgroup">
+                  <label for="fullname">👤 Full Name</label>
+                  <input
+                    type="text"
+                    id="fullname"
+                    name="fullname"
+                    placeholder="Enter your full name"
+                  />
+                  <small class="error"></small>
+                </div>
+                <div class="inputgroup">
+                  <label for="email">📧 Email </label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                  />
+                  <small class="error"></small>
+                </div>
+              </div>
+
+              <!-- password and confirm password -->
+              <div class="formrow">
+                <div class="inputgroup">
+                  <label for="password">🔒 Password</label>
+                  <div class="passwordbox">
+                    <input
+                      type="password"
+                      id="password"
+                      name="password"
+                      placeholder="Enter your password"
+                    />
+                    <span id="togglePassword">👁</span>
+                  </div>
+
+                  <div id="passwordStrength"></div>
+                  <small class="error"></small>
+                </div>
+                <div class="inputgroup">
+                  <label for="confirmpassword">Confirm Password</label>
+                  <input
+                    type="password"
+                    id="confirmpassword"
+                    name="confirmpassword"
+                    placeholder="Confirm your password"
+                  />
+
+                  <small class="error"></small>
+                </div>
+              </div>
+              <!-- mobile and city -->
+              <div class="formrow">
+                <div class="inputgroup">
+                  <label for="mobile">📱 Mobile </label>
+                  <input
+                    type="tel"
+                    id="mobile"
+                    name="mobile"
+                    placeholder="Enter your mobile number"
+                  />
+                  <small class="error"></small>
+                </div>
+                <div class="inputgroup">
+                  <label for="city">City</label>
+                  <input
+                    type="text"
+                    id="city"
+                    name="city "
+                    placeholder="Enter your city"
+                  />
+                  <small class="error"></small>
+                </div>
+              </div>
+              <!-- state and pincode -->
+              <div class="formrow">
+                <div class="inputgroup">
+                  <label for="state">State</label>
+                  <input
+                    type="text"
+                    id="state"
+                    name="state"
+                    placeholder="Enter your state"
+                  />
+                  <small class="error"></small>
+                </div>
+                <div class="inputgroup">
+                  <label for="pincode">Pincode</label>
+                  <input
+                    type="tel"
+                    id="pincode"
+                    name="pincode"
+                    placeholder="Enter your pincode"
+                  />
+                  <small class="error"></small>
+                </div>
+              </div>
+              <!-- country -->
+              <div class="formrow">
+                <div class="inputgroup">
+                  <label for="country">Country</label>
+
+                  <select id="country" name="country">
+                    <option value="">Select Country</option>
+
+                    <option>India</option>
+
+                    <option>USA</option>
+
+                    <option>Canada</option>
+
+                    <option>Australia</option>
+                  </select>
+
+                  <small class="error"></small>
+                </div>
+              </div>
+              <!-- address -->
+              <div class="formrow">
+                <div class="inputgroup">
+                  <label for="address">📍 Address </label>
+                  <textarea
+                    id="address"
+                    rows="4"
+                    name="address"
+                    placeholder="Enter your complete address"
+                  ></textarea>
+                  <small class="error"></small>
+                </div>
+              </div>
+
+              <!-- delivery method -->
+              <h3>Delivery Method</h3>
+
+              <div class="radiogroup">
+                <label>
+                  <input type="radio" name="delivery" value="standard" />
+
+                  Standard Delivery
+                </label>
+
+                <label>
+                  <input type="radio" name="delivery" value="express" />
+
+                  Express Delivery
+                </label>
+              </div>
+
+              <small id="deliveryError" class="error"></small>
+              <!-- payment method -->
+              <h3>Payment Method</h3>
+
+              <div class="radiogroup">
+                <label>
+                  <input type="radio" name="payment" value="upi" />
+
+                  UPI
+                </label>
+
+                <label>
+                  <input type="radio" name="payment" value="card" />
+
+                  Credit / Debit Card
+                </label>
+
+                <label>
+                  <input type="radio" name="payment" value="cod" />
+
+                  Cash on Delivery
+                </label>
+              </div>
+
+              <small id="paymentError" class="error"></small>
+              <!-- coupon code -->
+              <div class="formrow">
+                <div class="inputgroup">
+                  <label>Coupon Code</label>
+
+                  <input
+                    type="text"
+                    id="coupon"
+                    name="coupon"
+                    placeholder="BABY20"
+                  />
+                </div>
+
+                <!-- button-->
+                <button type="button" id="applyCoupon" class="applybtn">
+                  Apply
+                </button>
+                <small id="couponMessage" class="error"> </small>
+              </div>
+              <!-- terms -->
+              <div class="terms">
+                <label>
+                  <input type="checkbox" id="terms" name="terms" />
+
+                  I agree to the Terms & Conditions
+                </label>
+              </div>
+
+              <small id="termsError" class="error"></small>
+            </section>
+          </form>
+        </div>
+        <!-- order summary -->
+        <aside class="ordersummary">
+          <h2>Order Summary</h2>
+
+          <div class="product">
+            <img src="images/dress.jpg" alt="Dress" />
+
+            <div>
+              <h4>Girls Floral Dress</h4>
+
+              <p>Size : 3-4 Years</p>
+
+              <p>Qty : 1</p>
+            </div>
+          </div>
+
+          <hr />
+
+          <div class="pricerow">
+            <span>Subtotal</span>
+
+            <span>₹799</span>
+          </div>
+
+          <div class="pricerow">
+            <span>Shipping</span>
+
+            <span>₹50</span>
+          </div>
+
+          <div class="pricerow">
+            <span>Discount</span>
+
+            <span id="discountPrice">-₹0</span>
+          </div>
+
+          <hr />
+
+          <div class="pricerow">
+            <span>Total</span>
+
+            <span id="totalPrice"> ₹849 </span>
+          </div>
+          <button type="submit" id="submitBtn" form="checkoutForm">
+            Place Order
+          </button>
+        </aside>
+      </section>
+    </main>
+
+    <footer></footer>
+  </body>
+
+  <script src="checkoutformscript.js"></script>
+</html>
