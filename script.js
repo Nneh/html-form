@@ -9,6 +9,8 @@ const passwordInput = document.getElementById("password");
 const confirmPasswordInput = document.getElementById("confirmpassword");
 const pincodeInput = document.getElementById("pincode");
 const countryInput = document.getElementById("country");
+const cityInput = document.getElementById("city");
+const stateInput = document.getElementById("state");
 const termsInput = document.getElementById("terms");
 const passwordStrength = document.getElementById("passwordStrength");
 const couponInput = document.getElementById("coupon");
@@ -19,7 +21,8 @@ const totalPrice = document.getElementById("totalPrice");
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const mobilePattern = /^\d{10}$/;
-const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+const passwordPattern =
+  /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
 const pincodePattern = /^\d{6}$/;
 
 let users = JSON.parse(localStorage.getItem("users")) || [];
@@ -73,6 +76,10 @@ form.addEventListener("submit", function (event) {
     .value.trim();
   const pincode = document.getElementById("pincode").value.trim();
   const country = countryInput.value;
+  const city = cityInput.value;
+
+  const state = stateInput.value;
+
   const delivery = document.querySelector('input[name="delivery"]:checked');
   const deliveryError = document.getElementById("deliveryError");
   const payment = document.querySelector('input[name="payment"]:checked');
@@ -112,20 +119,35 @@ form.addEventListener("submit", function (event) {
 
   //password
   console.log("Password validation started");
-
+  console.log("Password:", password);
+  console.log("Contains space:", password.includes(" "));
   if (password === "") {
-    showError(passwordInput, "Password is required");
+    showError(passwordInput, "Password is required.");
+    isValid = false;
+  } else if (password.includes(" ")) {
+    showError(passwordInput, "Password cannot contain spaces.");
     isValid = false;
   } else if (!passwordPattern.test(password)) {
     showError(
       passwordInput,
-      "Password must be at least 8 characters and include uppercase, lowercase, number and special character.",
+      "Password must be at least 8 characters long and include one uppercase letter, one lowercase letter, one number, and one special character.",
     );
     isValid = false;
   } else {
     clearError(passwordInput);
   }
-  //confimpassword
+  // if (password === " ") {
+  //   showError(passwordInput, "Password cannot contain spaces");
+  // } else if (!passwordPattern.test(password)) {
+  //   showError(
+  //     passwordInput,
+  //     "Password must be at least 8 characters and include uppercase, lowercase, number and special character.",
+  //   );
+  //   isValid = false;
+  // } else {
+  //   clearError(passwordInput);
+  // }
+  //confirmpassword
   if (confirmPassword === "") {
     showError(confirmPasswordInput, "Confirm Password is required");
     isValid = false;
@@ -145,6 +167,20 @@ form.addEventListener("submit", function (event) {
     isValid = false;
   } else {
     clearError(pincodeInput);
+  }
+
+  if (city === "") {
+    showError(cityInput, "City is required");
+    isValid = false;
+  } else {
+    clearError(cityInput);
+  }
+
+  if (state === "") {
+    showError(stateInput, "State is required");
+    isValid = false;
+  } else {
+    clearError(stateInput);
   }
 
   //country
@@ -239,6 +275,31 @@ form.addEventListener("submit", function (event) {
       clearError(countryInput);
     }
   });
+
+  cityInput.addEventListener("input", function () {
+    const city = cityInput.value.trim();
+
+    if (city === "") {
+      showError(cityInput, "Please select your country.");
+
+      isValid = false;
+    } else {
+      clearError(cityInput);
+    }
+  });
+
+  stateInput.addEventListener("input", function () {
+    const state = stateInput.value.trim();
+
+    if (state === "") {
+      showError(stateInput, "Please select your country.");
+
+      isValid = false;
+    } else {
+      clearError(stateInput);
+    }
+  });
+
   passwordInput.addEventListener("input", function () {
     const password = passwordInput.value.trim();
 
